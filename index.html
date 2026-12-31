@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laia Denise Franco · Portfolio</title>
+    <meta name="description" content="Portfolio de Laia Denise Franco — Desarrolladora Full Stack y Estudiante de Ciencias de Datos en Buenos Aires, Argentina.">
+
+    <!-- Google Fonts: Editorial Serif + Modern Sans + Monospace -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Subtle Custom Cursor (Desktop only) -->
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-halo" aria-hidden="true"></div>
+
+    <!-- Interactive Background Canvas (Constellation & Click Sparkles) -->
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="brand">
+                <span class="brand-mark">✦</span>
+                <span class="brand-text">Laia<span class="accent">.</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+                <a href="#home" class="nav-link active">Inicio</a>
+                <a href="#about" class="nav-link">Sobre mí</a>
+                <a href="#skills" class="nav-link">Stack</a>
+                <a href="#projects" class="nav-link">Proyectos</a>
+                <a href="#education" class="nav-link">Educación</a>
+                <a href="#contact" class="nav-link">Contacto</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content reveal">
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        <span>Disponible para oportunidades · Buenos Aires, AR</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        Hola, soy <span class="serif-italic">Laia Denise Franco</span>
+                    </h1>
+
+                    <p class="hero-role">
+                        <span class="mono-tag">&lt;Full Stack Developer /&gt;</span>
+                        <span class="role-sep">×</span>
+                        <span class="mono-tag data-tag">Data Science Student</span>
+                    </p>
+
+                    <p class="hero-summary">
+                        Analítica, metódica y curiosa. Combino desarrollo de software con análisis de datos para construir soluciones claras, útiles y pensadas para las personas.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary">
+                            Ver proyectos <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            Escribime <i class="far fa-envelope"></i>
+                        </a>
+                    </div>
+
+                    <div class="hero-meta">
+                        <a href="https://github.com/LaiaFranco" target="_blank" rel="noopener noreferrer" class="meta-link">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://www.linkedin.com/in/laia-franco-40414a28b" target="_blank" rel="noopener noreferrer" class="meta-link">
+                            <i class="fab fa-linkedin-in"></i> LinkedIn
+                        </a>
+                        <span class="meta-clock" id="baClock" title="Hora local en Buenos Aires">
+                            <i class="far fa-clock"></i> <span>--:--</span> ART
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Editorial Portrait Frame -->
+                <div class="hero-visual reveal">
+                    <div class="portrait-card">
+                        <div class="portrait-ring"></div>
+                        <div class="portrait-frame">
+                            <!-- Colocá tu foto como profile.jpg en la raíz del repositorio -->
+                            <img
+                                src="profile.jpg"
+                                alt="Laia Denise Franco"
+                                class="portrait-img"
+                                id="profileImg"
+                            >
+                            <div class="portrait-fallback" id="profileFallback" aria-hidden="true">
+                                <span class="fallback-monogram">LDF</span>
+                                <span class="fallback-caption">Código &amp; Datos</span>
+                            </div>
+                        </div>
+
+                        <!-- Floating charming badges -->
+                        <div class="float-badge badge-top">
+                            <i class="fas fa-sparkles"></i>
+                            <span>UBA · UTN</span>
+                        </div>
+                        <div class="float-badge badge-bottom">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Full Stack + Data</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#about" class="scroll-hint" aria-label="Bajar a Sobre mí">
+                <span>Descubrir más</span>
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </section>
+
+        <!-- About & Experience Bento Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">01 · Perfil</span>
+                    <h2 class="section-title">Sobre <span class="serif-italic">mí</span></h2>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Main Bio Card -->
+                    <article class="card bento-bio reveal">
+                        <div class="card-tag">Mi historia</div>
+                        <p class="lead-text">
+                            Soy estudiante avanzada de Programación con orientación en <strong>Data Science</strong> y <strong>desarrollo Full Stack</strong>.
+                        </p>
+                        <p>
+                            Me caracterizo por ser analítica y metódica. Mi experiencia previa en atención al cliente me dio una perspectiva práctica orientada al usuario real, algo que hoy traslado a cada sistema y análisis que construyo.
+                        </p>
+                        <p>
+                            Busco desarrollarme en roles donde la tecnología sea el centro del trabajo, aportando código limpio, criterio analítico y ganas constantes de aprender.
+                        </p>
+
+                        <div class="bio-highlights">
+                            <div class="highlight-chip">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Buenos Aires, Argentina</span>
+                            </div>
+                            <div class="highlight-chip">
+                                <i class="fas fa-heart"></i>
+                                <span>Enfoque orientado al usuario</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Experience Card -->
+                    <article class="card bento-exp reveal">
+                        <div class="card-tag">Experiencia</div>
+                        <div class="timeline-card">
+                            <span class="timeline-period">Marzo 2024 — Enero 2026</span>
+                            <h3>Atención al Cliente</h3>
+                            <p class="timeline-company">Coto CICSA</p>
+                            <p class="timeline-desc">
+                                Gestión de transacciones mediante sistemas POS, validación y control de datos, y resolución de incidencias en tiempo real.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Quick Focus Card -->
+                    <article class="card bento-focus reveal">
+                        <div class="card-tag">En qué me enfoco</div>
+                        <ul class="focus-list">
+                            <li>
+                                <span class="focus-icon"><i class="fas fa-code"></i></span>
+                                <div>
+                                    <strong>Desarrollo Web &amp; Software</strong>
+                                    <small>Interfaces claras y lógica robusta</small>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="focus-icon"><i class="fas fa-database"></i></span>
+                                <div>
+                                    <strong>Datos &amp; Visualización</strong>
+                                    <small>SQL, Python y tableros en Power BI</small>
+                                </div>
+                            </li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section with Interactive Filter -->
+        <section id="skills" class="section section-tinted">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">02 · Herramientas</span>
+                    <h2 class="section-title">Tech Stack &amp; <span class="serif-italic">Habilidades</span></h2>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="filter-bar reveal" role="tablist" aria-label="Filtrar tecnologías">
+                    <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todo</button>
+                    <button class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Front-End</button>
+                    <button class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Back-End</button>
+                    <button class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Datos &amp; Herramientas</button>
+                </div>
+
+                <div class="skills-grid" id="skillsGrid">
+                    <!-- Front-End -->
+                    <div class="card skill-card reveal" data-category="frontend">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-laptop-code"></i></span>
+                            <h3>Front-End</h3>
+                        </div>
+                        <div class="pill-group">
+                            <span class="tech-pill"><i class="fab fa-html5"></i> HTML5</span>
+                            <span class="tech-pill"><i class="fab fa-css3-alt"></i> CSS3</span>
+                            <span class="tech-pill"><i class="fab fa-js"></i> JavaScript</span>
+                            <span class="tech-pill"><i class="fab fa-react"></i> ReactJS</span>
+                        </div>
+                    </div>
+
+                    <!-- Back-End -->
+                    <div class="card skill-card reveal" data-category="backend">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-server"></i></span>
+                            <h3>Back-End &amp; Bases de Datos</h3>
+                        </div>
+                        <div class="pill-group">
+                            <span class="tech-pill"><i class="fab fa-python"></i> Python</span>
+                            <span class="tech-pill"><i class="fab fa-node-js"></i> Node.js</span>
+                            <span class="tech-pill"><i class="fas fa-code"></i> C++</span>
+                            <span class="tech-pill"><i class="fas fa-code"></i> C#</span>
+                            <span class="tech-pill"><i class="fas fa-cube"></i> .NET</span>
+                            <span class="tech-pill"><i class="fas fa-leaf"></i> MongoDB</span>
+                            <span class="tech-pill"><i class="fas fa-database"></i> SQL Server</span>
+                        </div>
+                    </div>
+
+                    <!-- Data & Tools -->
+                    <div class="card skill-card reveal" data-category="tools">
+                        <div class="skill-card-head">
+                            <span class="skill-icon"><i class="fas fa-chart-pie"></i></span>
+                            <h3>Datos &amp; Herramientas</h3>
+                        </div>
+                        <div class="pill-group">
+                            <span class="tech-pill"><i class="fab fa-github"></i> GitHub</span>
+                            <span class="tech-pill"><i class="fas fa-chart-bar"></i> Power BI</span>
+                            <span class="tech-pill"><i class="fas fa-file-code"></i> VS Code</span>
+                            <span class="tech-pill"><i class="fas fa-terminal"></i> CodeBlocks</span>
+                            <span class="tech-pill"><i class="fab fa-microsoft"></i> MS Office</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Soft Skills Strip -->
+                <div class="card soft-skills-panel reveal">
+                    <div class="soft-skills-head">
+                        <span class="card-tag">Soft Skills</span>
+                        <h3>Cómo trabajo en equipo</h3>
+                    </div>
+                    <ul class="soft-skills-list">
+                        <li><i class="fas fa-sparkle"></i> Capacidad analítica y orientación a resultados</li>
+                        <li><i class="fas fa-sparkle"></i> Resolución de problemas</li>
+                        <li><i class="fas fa-sparkle"></i> Comunicación efectiva con equipos técnicos y administrativos</li>
+                        <li><i class="fas fa-sparkle"></i> Trabajo en equipo</li>
+                        <li><i class="fas fa-sparkle"></i> Adaptabilidad a entornos dinámicos</li>
+                        <li><i class="fas fa-sparkle"></i> Organización y gestión del tiempo</li>
+                        <li><i class="fas fa-sparkle"></i> Atención al detalle y mejora continua</li>
+                        <li><i class="fas fa-sparkle"></i> Responsabilidad y compromiso con objetivos</li>
+                        <li><i class="fas fa-sparkle"></i> Aprendizaje continuo</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">03 · Trabajo seleccionado</span>
+                    <h2 class="section-title">Proyectos <span class="serif-italic">destacados</span></h2>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1 -->
+                    <article class="card project-card reveal">
+                        <div class="project-top">
+                            <span class="project-badge">UTN · 2025</span>
+                            <a href="https://github.com/LaiaFranco/Mini-punto-de-venta.git" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Ver Mini Punto de Venta en GitHub">
+                                <i class="fab fa-github"></i>
+                                <span>Código</span>
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <h3 class="project-title">Mini Punto de Venta</h3>
+                        <p class="project-desc">
+                            Sistema backend de punto de venta desarrollado para la gestión de productos y ventas. Implementa Programación Orientada a Objetos (POO) y persistencia de datos mediante archivos.
+                        </p>
+                        <div class="project-footer">
+                            <span class="mono-pill">C++</span>
+                            <span class="mono-pill">POO</span>
+                            <span class="mono-pill">VS Code</span>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="card project-card reveal">
+                        <div class="project-top">
+                            <span class="project-badge">UTN · 2024</span>
+                            <a href="https://github.com/LaiaFranco/Tp-winform-equipo-8B.git" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Ver Sistema de Gestión de Artículos en GitHub">
+                                <i class="fab fa-github"></i>
+                                <span>Código</span>
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <h3 class="project-title">Sistema de Gestión de Artículos</h3>
+                        <p class="project-desc">
+                            Aplicación de escritorio para administrar un catálogo comercial con persistencia en base de datos. Incluye validaciones, búsquedas filtradas y ABM completo de artículos.
+                        </p>
+                        <div class="project-footer">
+                            <span class="mono-pill">C#</span>
+                            <span class="mono-pill">WinForms</span>
+                            <span class="mono-pill">SQL Server</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Certifications Section -->
+        <section id="education" class="section section-tinted">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">04 · Recorrido</span>
+                    <h2 class="section-title">Formación &amp; <span class="serif-italic">Cursos</span></h2>
+                </div>
+
+                <div class="education-grid">
+                    <!-- Academic Column -->
+                    <div class="edu-col reveal">
+                        <h3 class="edu-col-title">
+                            <i class="fas fa-graduation-cap"></i> Formación Académica
+                        </h3>
+
+                        <div class="edu-timeline">
+                            <article class="card edu-card">
+                                <span class="edu-year">2026 — En curso</span>
+                                <h4>Lic. en Ciencias de Datos</h4>
+                                <p class="edu-place">Universidad de Buenos Aires (UBA)</p>
+                            </article>
+
+                            <article class="card edu-card">
+                                <span class="edu-year">2023 — En curso</span>
+                                <h4>Tecnicatura Universitaria en Programación</h4>
+                                <p class="edu-place">Universidad Tecnológica Nacional (UTN)</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Courses Column -->
+                    <div class="edu-col reveal">
+                        <h3 class="edu-col-title">
+                            <i class="fas fa-award"></i> Cursos y Capacitaciones
+                        </h3>
+
+                        <div class="edu-timeline">
+                            <article class="card edu-card">
+                                <span class="edu-year">2026 · 219 hs</span>
+                                <h4>Desarrollo Web Full Stack</h4>
+                                <p class="edu-place">JP Morgan · Fundación Pescar · Educación IT</p>
+                                <p class="edu-details">HTML5, CSS3, JS, Git, MongoDB, Node.js, ReactJS y POO.</p>
+                            </article>
+
+                            <article class="card edu-card">
+                                <span class="edu-year">2026 · 18 hs</span>
+                                <h4>Data Analytics &amp; Visualización de Datos</h4>
+                                <p class="edu-place">Educación IT</p>
+                                <p class="edu-details">Power BI, diseño de dashboards e interpretación de datos.</p>
+                            </article>
+
+                            <article class="card edu-card">
+                                <span class="edu-year">2019</span>
+                                <h4>Excel Fundamentos</h4>
+                                <p class="edu-place">UTN</p>
+                                <p class="edu-details">Funciones básicas e intermedias, fórmulas, organización de datos, tablas, gráficos y reportes.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="contact-wrapper card reveal">
+                    <div class="contact-intro">
+                        <span class="section-eyebrow">05 · Contacto</span>
+                        <h2 class="section-title">¿Hablamos de un <span class="serif-italic">proyecto</span>?</h2>
+                        <p>
+                            Si buscás una desarrolladora Full Stack o perfil orientado a datos con ganas de sumar valor desde el primer día, dejame un mensaje o conectemos por LinkedIn.
+                        </p>
+
+                        <div class="contact-socials">
+                            <a href="https://github.com/LaiaFranco" target="_blank" rel="noopener noreferrer" class="social-pill">
+                                <i class="fab fa-github"></i> /LaiaFranco
+                            </a>
+                            <a href="https://www.linkedin.com/in/laia-franco-40414a28b" target="_blank" rel="noopener noreferrer" class="social-pill">
+                                <i class="fab fa-linkedin-in"></i> LinkedIn
+                            </a>
+                        </div>
+                    </div>
+
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="name">Nombre</label>
+                            <input type="text" id="name" name="name" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" name="email" placeholder="nombre@ejemplo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Contame en qué te puedo ayudar..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            Enviar mensaje <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark">✦</span>
+                <strong>Laia Denise Franco</strong>
+                <span class="footer-tagline">· Construyendo con código y datos.</span>
+            </div>
+            <p class="footer-copy">&copy; 2026 Laia Denise Franco. Hecho con dedicación en Buenos Aires.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
